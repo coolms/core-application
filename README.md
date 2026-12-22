@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **The application layer over [`coolms/core`](https://github.com/coolms/core).**
-The services that compose the kernel's contracts into behaviour — config
+The services that compose the kernel's contracts into behaviour: config
 loading, backup and restore, the API manifest, outbox dispatch, retention
 sweeps and label resolution.
 
@@ -23,7 +23,7 @@ composer require coolms/core-application coolms/core-doctrine
 > **The adapter is part of the install, not a second step.** This package
 > requires the virtual `coolms/core-persistence-implementation`, and only an
 > adapter provides it, so `composer require coolms/core-application` on its own
-> cannot resolve — Composer reports that the virtual package "could not be found
+> cannot resolve. Composer reports that the virtual package "could not be found
 > in any version", which reads like a broken package rather than a missing
 > argument.
 >
@@ -35,17 +35,17 @@ composer require coolms/core-application coolms/core-doctrine
 
 | Area | What it does |
 |---|---|
-| `Config/` | the chained loader/writer — files first, then the database overlay |
+| `Config/` | the chained loader/writer: files first, then the database overlay |
 | `Backup/` | the backup engine: reader, writer, runner, table registry, restore ordering |
 | `ApiManifest/` | builds the machine-readable description of the platform's API surface |
 | `Outbox/`, `ChangeFeed/`, `Retention/` | outbox dispatch, sync change application, the retention sweep |
-| `Translation/` | `LabelResolver` — definition labels through the translator, with source-value fallback |
+| `Translation/` | `LabelResolver`: definition labels through the translator, with source-value fallback |
 | `Dashboard/`, `Option/`, `Space/`, `Template/` | the remaining platform composition services |
 
 ## Why the layers are separate packages
 
 `coolms/core` depends on four Symfony components. This package depends on
-eleven — the DI attributes, security, routing, validation, filesystem and the
+eleven: the DI attributes, security, routing, validation, filesystem and the
 rest that composition genuinely needs.
 
 Keeping them apart means a consumer that only wants the vocabulary (an entity
@@ -58,7 +58,7 @@ dependency surface.
 |---|---|
 | [`coolms/core`](https://github.com/coolms/core) | the contracts this composes |
 | [`coolms/core-bundle`](https://github.com/coolms/core-bundle) | Symfony integration |
-| [`coolms/core-doctrine`](https://github.com/coolms/core-doctrine) | Doctrine adapter — one implementation of the persistence seam |
+| [`coolms/core-doctrine`](https://github.com/coolms/core-doctrine) | Doctrine adapter, one implementation of the persistence seam |
 
 ## License
 
